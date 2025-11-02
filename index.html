@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Контакт / Запитване</title>
+
+  <!-- Икони (Font Awesome) – за твоите <i class="fas ..."> -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+
+  <style>
+    :root { --main-color: #7bf755; }
+
+    /* контакт */
+    .contact {
+      padding: 10rem 9% 4rem;
+      background: #1d2228;
+      color: #fff;
+    }
+    .contact .heading {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 3rem;
+    }
+    .contact .heading span { color: var(--main-color); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+    }
+    @media (max-width: 960px) {
+      .contact-wrap { grid-template-columns: 1fr; }
+    }
+
+    /* Лява колона */
+    .contact-info h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .contact-info .lead {
+      font-size: 1.6rem;
+      line-height: 1.8;
+      color: #ddd;
+      margin-bottom: 1.2rem;
+    }
+    .bullet {
+      margin: 1.2rem 0 1.6rem;
+      padding: 0;
+      list-style: none;
+    }
+    .bullet li {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin: .5rem 0;
+      font-size: 1.5rem;
+      color: #cfcfcf;
+    }
+    .bullet i { color: var(--main-color); }
+
+    /* Бързи контакти */
+    .quick-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin: 1.2rem 0 1.6rem;
+    }
+    .qc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .9rem 1.1rem;
+      border-radius: .8rem;
+      background: #22262e;
+      color: #fff;
+      font-size: 1.4rem;
+      transition: transform .2s ease, background .2s ease;
+      text-decoration: none;
+      border: 1px solid rgba(123,247,85,.25);
+    }
+    .qc-btn:hover { transform: translateY(-2px); background: #2a2f38; }
+    .qc-btn i { color: var(--main-color); font-size: 1.6rem; }
+
+    .assurance {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: 1.35rem; color: #bdbdbd;
+    }
+    .assurance i { color: var(--main-color); }
+
+    /* Дясна колона – форма */
+    .contact-form {
+      background: #22262e;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .contact-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    @media (max-width: 720px) {
+      .contact-form .form-row { grid-template-columns: 1fr; }
+    }
+    .contact-form .field { display: flex; flex-direction: column; gap: .5rem; }
+    .contact-form label {
+      font-size: 1.3rem;
+      color: #c9c9c9;
+    }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      background: #2a2f38;
+      color: #fff;
+      border: 1px solid transparent;
+      border-radius: .8rem;
+      padding: 1rem 1.1рем;
+      font-size: 1.5rem;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: #9aa0a6; }
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: rgba(123,247,85,.45);
+      box-shadow: 0 0 0 3px rgba(123,247,85,.15);
+    }
+    .contact-form .btn {
+      margin-top: .4rem;
+      display: inline-block;
+      background: var(--main-color);
+      color: #0e141a;
+      border: none;
+      padding: 1rem 1.4rem;
+      border-radius: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Бележка и тост */
+    .form-footnote {
+      margin-top: .8rem;
+      font-size: 1.3rem;
+      color: #bcbcbc;
+    }
+    .form-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: #2f3540;
+      color: #fff;
+      border: 1px solid rgba(123,247,85,.25);
+      border-radius: .8rem;
+      padding: .9rem 1.2rem;
+      font-size: 1.4rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .25s ease, opacity .25s ease;
+      z-index: 9999;
+    }
+    .form-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <section class="contact" id="contact">
+    <h2 class="heading">Свържете се с <span>Нас</span></h2>
+
+    <div class="contact-wrap">
+      <!-- Лява колона: инфо + бързи контакти -->
+      <div class="contact-info">
+        <h3>Ценообразуване и запитвания</h3>
+        <p class="lead">
+          Цената за трансфер се определя <strong>спрямо дестинацията, броя пътници и типа автомобил</strong>
+          (седан, 7-местен ван, минибус), както и от часа и допълнителни услуги.
+        </p>
+        <ul class="bullet">
+          <li><i class="fas fa-map-marker-alt"></i> Маршрут: от/до желаната дестинация</li>
+          <li><i class="fas fa-users"></i> Брой пътници и багаж</li>
+          <li><i class="fas fa-car-side"></i> Вид автомобил и удобства</li>
+          <li><i class="far fa-clock"></i> Час/дата и продължителност</li>
+        </ul>
+        <p class="note">
+          Изпратете запитване, а ние ще върнем <strong>бърз отговор</strong> с персонална оферта.
+          Може да се свържете и директно:
+        </p>
+
+        <div class="quick-contacts">
+          <a class="qc-btn tel" href="tel:+359897659927"><i class="fas fa-phone-alt"></i> Обади се</a>
+          <a class="qc-btn viber" href="viber://chat?number=%2B359897659927" target="_blank"><i class="fab fa-viber"></i> Viber</a>
+          <a class="qc-btn wa" href="https://wa.me/359888123456" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a class="qc-btn mail" href="mailto:info@traveltransfers.bg?subject=Запитване%20за%20трансфер"><i class="fas fa-envelope"></i> Имейл</a>
+        </div>
+
+        <div class="assurance">
+          <i class="fas fa-shield-alt"></i>
+          <span>Поверителност: Данните се използват единствено за оферта и резервация.</span>
+        </div>
+      </div>
+
+      <!-- Дясна колона: форма -->
+      <!-- ✅ Само добавяме action/method и скрити полета за Formspree -->
+      <form
+        class="contact-form"
+        id="contactForm"
+        action="https://formspree.io/f/manlajvn"
+        method="POST"
+        novalidate
+      >
+        <!-- Formspree помощни полета -->
+        <input type="hidden" name="_subject" value="Ново запитване от сайта">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+        <!-- По желание: след успех да пренасочи към твоя страница -->
+        <!-- <input type="hidden" name="_next" value="https://example.com/thanks.html"> -->
+
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Име и фамилия</label>
+            <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+359 89 765 9927" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Имейл</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="passengers">Пътници</label>
+            <select id="passengers" name="passengers">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="from">От (адрес/летище)</label>
+            <input type="text" id="from" name="from" placeholder="Летище София, Терминал 2" required>
+          </div>
+          <div class="field">
+            <label for="to">До (дестинация)</label>
+            <input type="text" id="to" name="to" placeholder="Хотел ... / Град ..." required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="date">Дата</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="time">Час</label>
+            <input type="time" id="time" name="time" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Допълнителна информация</label>
+          <textarea id="message" name="message" rows="4" placeholder="Детски столчета, номера на полет, количество багаж..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Изпрати запитване</button>
+        <p class="form-footnote">
+          * Ще ви отговорим възможно най-бързо с ориентировъчна цена и наличност.
+        </p>
+
+        <!-- Нежен toast за успех/грешка -->
+        <div class="form-toast" id="formToast" aria-live="polite" aria-atomic="true"></div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      const form  = document.getElementById('contactForm');
+      const toast = document.getElementById('formToast');
+
+      function showToast(msg, ok = true){
+        if(!toast){ alert(msg); return; }
+        toast.textContent = msg;
+        toast.style.borderColor = ok ? 'rgba(123,247,85,.35)' : 'rgba(255,99,99,.35)';
+        toast.classList.add('show');
+        setTimeout(()=> toast.classList.remove('show'), 4000);
+      }
+
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
+        // Progressive enhancement: оставяме action/method за fallback без JS,
+        // но тук ще изпратим чрез fetch, за да не напускаме страницата.
+        e.preventDefault();
+
+        // HTML5 валидация
+        if (!form.reportValidity()) return;
+
+        // Подгответе FormData (добавяме _replyto от полето email ако има)
+        const fd = new FormData(form);
+        if (form.email && form.email.value) fd.set('_replyto', form.email.value);
+
+        const submitBtn = form.querySelector('button[type=\"submit\"]');
+        const originalText = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Изпращане…';
+        }
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: fd,
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (res.ok) {
+            form.reset();
+            showToast('Благодарим! Запитването е изпратено успешно. Ще се свържем с вас скоро.', true);
+          } else {
+            const data = await res.json().catch(() => ({}));
+            const msg = Array.isArray(data?.errors) && data.errors.length
+              ? data.errors.map(e => e.message).join(', ')
+              : 'Възникна грешка при изпращането. Опитайте отново.';
+            showToast(msg, false);
+          }
+        } catch (err) {
+          showToast('Няма връзка или сървърна грешка. Опитайте по-късно.', false);
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText || 'Изпрати запитване';
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
